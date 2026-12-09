@@ -7,10 +7,14 @@ export default function expandTopicOrServiceName(
 ) {
   switch (name[0]) {
     case "~":
-      return path.join(namespace, nodeName, name.slice(1));
+      return path.join(
+        /*turbopackIgnore: true*/ namespace,
+        nodeName,
+        name.slice(1),
+      );
     case "/":
       return path.normalize(name.slice(1));
     default:
-      return path.join(namespace, name);
+      return path.join(/*turbopackIgnore: true*/ namespace, name);
   }
 }
